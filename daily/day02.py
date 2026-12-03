@@ -4,9 +4,6 @@ def letter_frequency(text: str) -> dict[str, int]:
     letters: dict = {}
     for letter in text.casefold():
         if letter.isalpha():
-            if letters.get(letter) is None:
-                letters[letter] = 1
-            else:
-                letters[letter] += 1
-
+            letters[letter] = letters.get(letter, 0) + 1
     return letters
+
