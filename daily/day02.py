@@ -6,4 +6,3 @@ def letter_frequency(text: str) -> dict[str, int]:
         if letter.isalpha():
             letters[letter] = letters.get(letter, 0) + 1
     return letters
-
