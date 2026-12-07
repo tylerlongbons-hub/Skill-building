@@ -43,7 +43,6 @@ if __name__ == "__main__":
     paragraph = "Tyler is awesome. everyone likes tyler"
     word_counts = word_counts(paragraph)
     most_words = top_words(word_counts, 5)
-    print(most_words)
     report = format_report(most_words)
     for item in report:
         print(item)
