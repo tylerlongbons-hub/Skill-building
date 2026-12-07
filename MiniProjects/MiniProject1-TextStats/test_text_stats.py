@@ -67,4 +67,4 @@ def test_format_report():
 def test_format_report_no_words():
     words = []
     expected = []
-    assert (format_report(words)) == expected
+    assert format_report(words) == expected
