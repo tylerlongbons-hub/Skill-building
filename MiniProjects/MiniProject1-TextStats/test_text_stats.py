@@ -61,7 +61,7 @@ def test_format_report():
         "4. is: 1",
         "5. likes: 1",
     ]
-    assert (format_report(words)) == expected
+    assert format_report(words) == expected
 
 
 def test_format_report_no_words():
