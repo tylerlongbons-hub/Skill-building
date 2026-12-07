@@ -29,7 +29,8 @@ def format_report(top: list[tuple[str, int]]) -> list[str]:
     return report
 
 
-def main():
+def main() -> None:
+    """Take in a paragraph of text, find the top words and print them in a nice formatted report."""
     paragraph = "Tyler is so cool and so awesome! Kassie loves tyler and he loves her. Tyler is going to be a great programmer!"
     words = word_counts(paragraph)
     most_words = top_words(words, 5)
