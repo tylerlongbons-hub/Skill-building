@@ -22,6 +22,7 @@ def test_word_counts(text, expected):
 @pytest.mark.parametrize(
     "words, n, expected",
     [
+        ({}, 2, []),
         (
             {"tyler": 2, "is": 1, "awesome": 1, "everyone": 1, "likes": 1},
             2,
@@ -49,12 +50,6 @@ def test_top_words_negative_error():
     with pytest.raises(ValueError) as exc:
         top_words({"tyler": 2, "awesome": 2}, -1)
     assert str(exc.value) == "n needs to be greater than 0. You gave -1"
-
-
-def test_top_words_no_words():
-    with pytest.raises(ValueError) as exc:
-        top_words({}, 2)
-    assert str(exc.value) == "the word count is empty"
 
 
 def test_format_report():
