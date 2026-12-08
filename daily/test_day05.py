@@ -27,7 +27,7 @@ def test_parse_amount(amount, expected):
         ("-3", "Amount can't be negative: '-3'"),
         ("3.4$", "Invalid amount: '3.4$'"),
         ("", "Invalid amount: ''"),
-        ("$$5", "Invalid amount: '$$5"),
+        ("$$5", "Invalid amount: '$$5'"),
     ],
 )
 def test_parse_amount_error(amount, expected):
