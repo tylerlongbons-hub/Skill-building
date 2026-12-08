@@ -1,14 +1,14 @@
 def parse_amount(text: str) -> float:
     """
     Strip surrounding whitespace and one leading $ and return a float.
-    If it is not a number raise exepction
+    If it is not a number raise exception
     Examples:
     - input $15.5 output 15.5
     - input 7 output 7.0
     """
 
+    cleaned = text.strip().removeprefix("$")
     try:
-        cleaned = text.strip().lstrip("$")
         num = float(cleaned)
     except ValueError as err:
         raise ValueError(f"Invalid amount: {text!r}") from err
@@ -18,7 +18,7 @@ def parse_amount(text: str) -> float:
 
 
 def parse_all(items: list[str]) -> tuple[list[float], int]:
-    """Calls parse_amount on each item in the list and reutrns the list of parses and the amount of bad parses"""
+    """Calls parse_amount on each item in the list and returns the list of parses and the amount of bad parses"""
 
     good: list[float] = []
     skipped: int = 0
@@ -31,6 +31,3 @@ def parse_all(items: list[str]) -> tuple[list[float], int]:
             good.append(num)
 
     return (good, skipped)
-
-
-print(parse_amount("1.3 "))

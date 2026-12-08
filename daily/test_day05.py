@@ -20,6 +20,12 @@ def test_parse_amount(amount, expected):
     assert parse_amount(amount) == expected
 
 
+def test_parse_amount_no_value_change():
+    text: str = "$5.2"
+    parse_amount(text)
+    assert text == "$5.2"
+
+
 @pytest.mark.parametrize(
     "amount, expected",
     [
@@ -29,7 +35,7 @@ def test_parse_amount(amount, expected):
         ("", "Invalid amount: ''"),
     ],
 )
-def test_prase_amount_error(amount, expected):
+def test_parse_amount_error(amount, expected):
     with pytest.raises(ValueError, match=re.escape(expected)):
         parse_amount(amount)
 
@@ -46,3 +52,9 @@ def test_prase_amount_error(amount, expected):
 )
 def test_parse_all(items, expected):
     assert parse_all(items) == expected
+
+
+def test_parse_all_items_dont_change():
+    items = ["2", "-1", "4.2", "$5"]
+    parse_all(items)
+    assert items == ["2", "-1", "4.2", "$5"]
