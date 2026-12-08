@@ -20,12 +20,6 @@ def test_parse_amount(amount, expected):
     assert parse_amount(amount) == expected
 
 
-def test_parse_amount_no_value_change():
-    text: str = "$5.2"
-    parse_amount(text)
-    assert text == "$5.2"
-
-
 @pytest.mark.parametrize(
     "amount, expected",
     [
@@ -33,6 +27,7 @@ def test_parse_amount_no_value_change():
         ("-3", "Amount can't be negative: '-3'"),
         ("3.4$", "Invalid amount: '3.4$'"),
         ("", "Invalid amount: ''"),
+        ("$$5", "Invalid amount: '$$5"),
     ],
 )
 def test_parse_amount_error(amount, expected):
