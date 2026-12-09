@@ -14,6 +14,8 @@ from day06 import read_amounts_file
         ("abc\n-1\n", ([], 2)),
         ("5.5\n-2\n1\nacb\n", ([5.5, 1.0], 2)),
         ("3\n\n2\n-4", ([3.0, 2.0], 1)),
+        (" 2.5 \n3\n-2", ([2.5, 3.0], 1)),
+        ("\n\n \n", ([], 0)),
     ],
 )
 def test_read_amounts_file(tmp_path, contents, expected):
