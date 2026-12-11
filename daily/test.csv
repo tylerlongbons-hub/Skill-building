@@ -1,0 +1,12 @@
+Date,Category,Description,amount
+2026-10-16,Food,Lunch, $5
+2026-10-17,Fun,Concert,$50.0
+2026-10-17,Food,Concert,$$50.0
+2026-10-17,Food,Concert,4
+2026-10-17,Food,Concert,-1
+2026-10-17,Food,Concert,abc
+2026-10-17,Food,,
+2026-10-17,Luxury,Watch, 10000
+2026-10-17,,, 10
+
+
