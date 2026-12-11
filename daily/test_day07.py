@@ -20,6 +20,9 @@ HEADER = "date,category,description,amount\n"
         ("2026-12-01,Food,Lunch,5\n2026-12-01,Food,Lunch,abc\n", ([5.0], 1)),
         ("2026-12-01,Food,Lunch,\n", ([], 1)),
         ("2026-12-01,,,$5\n", ([5.0], 0)),
+        ("2026-12-01Food\n", ([], 1)),
+        ('2026-12-01,"Food,Lunch",5\n', ([], 1)),
+        ("", ([], 0)),
     ],
 )
 def test_load_csv_cmounts(tmp_path, content, expected):

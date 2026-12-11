@@ -5,11 +5,11 @@ from day05 import parse_amount
 
 
 def load_csv_amounts(path: Path) -> tuple[list[float], int]:
-    """Read a CSV with header date, parse_amount, description, amount.
+    """Read a CSV with header date, category, description, amount.
 
     Parse the amount column with parse_amount from day05.
     Return (good_amounts, skipped_count).
-    A missing file raies FileNotFoundError("File not found: {path}")
+    A missing file raises FileNotFoundError("File not found: {path}")
     """
 
     amounts: list[float] = []
@@ -24,10 +24,10 @@ def load_csv_amounts(path: Path) -> tuple[list[float], int]:
                     continue
                 try:
                     amounts.append(parse_amount(raw_amount))
-                except:
+                except ValueError:
                     skipped += 1
     except FileNotFoundError as exc:
-        raise FileNotFoundError(f"File not found: {path}")
+        raise FileNotFoundError(f"File not found: {path}") from exc
 
     return (amounts, skipped)
 
