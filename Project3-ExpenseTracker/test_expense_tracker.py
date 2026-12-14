@@ -216,6 +216,23 @@ def test_file_not_found_error(tmp_path: Path):
                     "date": "2026-12-01",
                     "category": "Food",
                     "description": "Lunch",
+                    "amount": 5.555,
+                },
+                {
+                    "date": "2026-12-02",
+                    "category": "FOOD",
+                    "description": "Lunch",
+                    "amount": 15.333,
+                },
+            ],
+            {"food": 20.89},
+        ),
+        (
+            [
+                {
+                    "date": "2026-12-01",
+                    "category": "Food",
+                    "description": "Lunch",
                     "amount": 5.0,
                 },
                 {
@@ -231,3 +248,23 @@ def test_file_not_found_error(tmp_path: Path):
 )
 def test_total_by_category(content, expected):
     assert total_by_category(content) == expected
+
+
+def test_no_mutation_total_by_category():
+    content = [
+        {
+            "date": "2026-12-01",
+            "category": "Food",
+            "description": "Lunch",
+            "amount": 5.0,
+        },
+    ]
+    total_by_category(content)
+    assert content == [
+        {
+            "date": "2026-12-01",
+            "category": "Food",
+            "description": "Lunch",
+            "amount": 5.0,
+        },
+    ]

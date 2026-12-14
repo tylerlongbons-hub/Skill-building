@@ -51,8 +51,6 @@ def total_by_category(expenses: list[dict]) -> dict[str, float]:
     rounded to 2 decimal places. Empty list returns {}"""
 
     totals = {}
-    if expenses == {}:
-        return {}
 
     for expense in expenses:
         category = expense["category"].casefold()
