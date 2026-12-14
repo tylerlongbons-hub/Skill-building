@@ -6,7 +6,7 @@ from datetime import date
 def load_expenses(path: Path) -> tuple[list[dict], int]:
     """Read expenses from a csv file and return (expenses, skipped_count).
 
-    Raises FileNotFoundError(f"File not found: {path}") id missing.
+    Raises FileNotFoundError(f"File not found: {path}") if missing.
     Skips rows with missing trailing fields, a blank category an invalid
     YYYY-MM-DD date, or an invalid/negative amount (same rules as Day 5)
     optional single leading $, no negatives
@@ -17,26 +17,28 @@ def load_expenses(path: Path) -> tuple[list[dict], int]:
         with open(path, mode="r", newline="", encoding="utf-8") as file:
             reader = csv.DictReader(file)
             for row in reader:
+                if None in row.keys():
+                    skipped += 1
+                    continue
                 if None in row.values():
+                    print("skip none")
                     skipped += 1
                     continue
                 expense = {key: value.strip() for key, value in row.items()}
-                if "" in expense.values():
+                if expense["category"] == "":
                     skipped += 1
                     continue
                 try:
                     date.fromisoformat(expense["date"])
-                except ValueError as exc:
-                    skipped += 1
-                    continue
-                raw_amount = expense["amount"]
-                if raw_amount is None:
+                except ValueError:
+                    print("skip date")
                     skipped += 1
                     continue
                 try:
-                    clean_amount = parse_amount(raw_amount)
+                    clean_amount = parse_amount(expense["amount"])
                     expense["amount"] = clean_amount
-                except ValueError as exc:
+                except ValueError:
+                    print("skip amount parse2")
                     skipped += 1
                     continue
                 expenses.append(expense)
@@ -49,13 +51,13 @@ def load_expenses(path: Path) -> tuple[list[dict], int]:
 
 def total_by_category(expenses: list[dict]) -> dict[str, float]:
     """Return total spent per category (case-insensitive, lowercased keys),
-    rounder to 2 decimal places. Empty list returns {}"""
+    rounded to 2 decimal places. Empty list returns {}"""
 
     pass
 
 
 def monthly_total(expenses: list[dict], year: int, month: int) -> float:
-    """Return total spent in the given year and month, rounder to 2 decimal places.
+    """Return total spent in the given year and month, rounded to 2 decimal places.
     Returns 0.0 if no expenses match"""
 
     pass
@@ -83,24 +85,8 @@ def parse_amount(text: str) -> float:
     return num
 
 
-def parse_all(items: list[str]) -> tuple[list[float], int]:
-    """Calls parse_amount on each item in the list and returns the list of parses and the amount of bad parses"""
-
-    good: list[float] = []
-    skipped: int = 0
-    for item in items:
-        try:
-            num = parse_amount(item)
-        except ValueError:
-            skipped += 1
-        else:
-            good.append(num)
-
-    return (good, skipped)
-
-
 def main() -> None:
-    """Load expneses.csv next to this file and print a summary"""
+    """Load expenses.csv next to this file and print a summary"""
 
     file = Path(__file__).parent / "expenses.csv"
     print(load_expenses(file))
