@@ -1,7 +1,7 @@
 import pytest
 import re
 from pathlib import Path
-from expense_tracker import load_expenses
+from expense_tracker import load_expenses, total_by_category
 
 HEADER = "date,category,description,amount\n"
 
@@ -148,3 +148,86 @@ def test_file_not_found_error(tmp_path: Path):
         FileNotFoundError, match=re.escape(f"File not found: {missing}")
     ):
         load_expenses(missing)
+
+
+@pytest.mark.parametrize(
+    "content, expected",
+    [
+        ([], {}),
+        (
+            [
+                {
+                    "date": "2026-12-01",
+                    "category": "Food",
+                    "description": "Lunch",
+                    "amount": 5.0,
+                },
+            ],
+            {"food": 5.0},
+        ),
+        (
+            [
+                {
+                    "date": "2026-12-01",
+                    "category": "FOOD",
+                    "description": "Lunch",
+                    "amount": 5.0,
+                },
+            ],
+            {"food": 5.0},
+        ),
+        (
+            [
+                {
+                    "date": "2026-12-01",
+                    "category": "Food",
+                    "description": "Lunch",
+                    "amount": 5.0,
+                },
+                {
+                    "date": "2026-12-02",
+                    "category": "Food",
+                    "description": "Lunch",
+                    "amount": 15.0,
+                },
+            ],
+            {"food": 20.0},
+        ),
+        (
+            [
+                {
+                    "date": "2026-12-01",
+                    "category": "Food",
+                    "description": "Lunch",
+                    "amount": 5.555,
+                },
+                {
+                    "date": "2026-12-02",
+                    "category": "Food",
+                    "description": "Lunch",
+                    "amount": 15.333,
+                },
+            ],
+            {"food": 20.89},
+        ),
+        (
+            [
+                {
+                    "date": "2026-12-01",
+                    "category": "Food",
+                    "description": "Lunch",
+                    "amount": 5.0,
+                },
+                {
+                    "date": "2026-12-02",
+                    "category": "Entertainment",
+                    "description": "Lunch",
+                    "amount": 15.0,
+                },
+            ],
+            {"food": 5.0, "entertainment": 15.0},
+        ),
+    ],
+)
+def test_total_by_category(content, expected):
+    assert total_by_category(content) == expected

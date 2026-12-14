@@ -50,7 +50,20 @@ def total_by_category(expenses: list[dict]) -> dict[str, float]:
     """Return total spent per category (case-insensitive, lowercased keys),
     rounded to 2 decimal places. Empty list returns {}"""
 
-    pass
+    totals = {}
+    if expenses == {}:
+        return {}
+
+    for expense in expenses:
+        category = expense["category"].casefold()
+        if category in totals:
+            totals[category] += expense["amount"]
+        else:
+            totals[category] = expense["amount"]
+
+    totals = {key: round(value, 2) for key, value in totals.items()}
+
+    return totals
 
 
 def monthly_total(expenses: list[dict], year: int, month: int) -> float:
