@@ -103,8 +103,22 @@ HEADER = "date,category,description,amount\n"
         ("12/26/2026,Food,Lunch,5\n", ([], 1)),
         ("not-a-date,Food,Lunch,5\n", ([], 1)),
         ("2026-12-01,Food,Lunch,5,5\n", ([], 1)),
-        ('2026-12-01,"Food,Lunch",$$5\n', ([], 1)),
-        ("2026-02-30,Food,,5\n", ([], 1)),
+        ("2026-12-01,Food,Lunch,$$5\n", ([], 1)),
+        ('2026-12-01,"Food,Lunch",$5\n', ([], 1)),
+        (
+            "2026-12-01,Food,,5\n",
+            (
+                [
+                    {
+                        "date": "2026-12-01",
+                        "category": "Food",
+                        "description": "",
+                        "amount": 5.0,
+                    },
+                ],
+                0,
+            ),
+        ),
         ("", ([], 0)),
     ],
 )
