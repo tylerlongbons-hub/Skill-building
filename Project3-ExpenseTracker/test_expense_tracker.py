@@ -1,7 +1,12 @@
 import pytest
 import re
 from pathlib import Path
-from expense_tracker import load_expenses, total_by_category, monthly_total
+from expense_tracker import (
+    load_expenses,
+    total_by_category,
+    monthly_total,
+    largest_expense,
+)
 
 HEADER = "date,category,description,amount\n"
 
@@ -360,7 +365,7 @@ def test_no_mutation_total_by_category():
             ],
             2026,
             12,
-            5,
+            5.0,
         ),
         (
             [
@@ -398,3 +403,35 @@ def test_no_mutation_total_by_category():
 )
 def test_monthly_total(content, year, month, expected):
     assert monthly_total(content, year, month) == expected
+
+
+@pytest.mark.parametrize(
+    "content, expected",
+    [
+        (
+            [
+                {
+                    "date": "2026-12-01",
+                    "category": "Food",
+                    "description": "Lunch",
+                    "amount": 5.0,
+                },
+                {
+                    "date": "2025-12-12",
+                    "category": "Entertainment",
+                    "description": "Avs",
+                    "amount": 150.0,
+                },
+            ],
+            {
+                "date": "2025-12-12",
+                "category": "Entertainment",
+                "description": "Avs",
+                "amount": 150.0,
+            },
+        ),
+        ([], None),
+    ],
+)
+def test_largest_expense(content, expected):
+    assert largest_expense(content) == expected

@@ -77,7 +77,7 @@ def monthly_total(expenses: list[dict], year: int, month: int) -> float:
 def largest_expense(expenses: list[dict]) -> dict | None:
     """Return the expense dict with the highest amount, or None if empty."""
 
-    pass
+    return max(expenses, key=lambda expense: expense["amount"], default=None)
 
 
 def parse_amount(text: str) -> float:
