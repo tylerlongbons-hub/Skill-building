@@ -1,7 +1,7 @@
 import pytest
 import re
 from pathlib import Path
-from expense_tracker import load_expenses, total_by_category
+from expense_tracker import load_expenses, total_by_category, monthly_total
 
 HEADER = "date,category,description,amount\n"
 
@@ -268,3 +268,57 @@ def test_no_mutation_total_by_category():
             "amount": 5.0,
         },
     ]
+
+
+@pytest.mark.parametrize(
+    "content, year, month, expected",
+    [
+        (
+            [
+                {
+                    "date": "2026-12-01",
+                    "category": "Food",
+                    "description": "Lunch",
+                    "amount": 5.0,
+                },
+            ],
+            2026,
+            12,
+            5.0,
+        ),
+        (
+            [
+                {
+                    "date": "2026-12-01",
+                    "category": "Food",
+                    "description": "Lunch",
+                    "amount": 5.0,
+                },
+                {
+                    "date": "2026-12-12",
+                    "category": "Entertainment",
+                    "description": "Avs",
+                    "amount": 150.0,
+                },
+            ],
+            2026,
+            12,
+            155.0,
+        ),
+        (
+            [
+                {
+                    "date": "2026-12-01",
+                    "category": "Food",
+                    "description": "Lunch",
+                    "amount": 5.0,
+                },
+            ],
+            2026,
+            2,
+            0.0,
+        ),
+    ],
+)
+def test_monthly_total(content, year, month, expected):
+    assert monthly_total(content, year, month) == expected

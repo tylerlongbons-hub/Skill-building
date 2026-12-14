@@ -65,7 +65,13 @@ def monthly_total(expenses: list[dict], year: int, month: int) -> float:
     """Return total spent in the given year and month, rounded to 2 decimal places.
     Returns 0.0 if no expenses match"""
 
-    pass
+    total: float = 0.0
+    for expense in expenses:
+        d = date.fromisoformat(expense["date"])
+        if d.year == year and d.month == month:
+            total += expense["amount"]
+
+    return round(total, 2)
 
 
 def largest_expense(expenses: list[dict]) -> dict | None:
