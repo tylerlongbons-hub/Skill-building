@@ -311,11 +311,87 @@ def test_no_mutation_total_by_category():
                     "date": "2026-12-01",
                     "category": "Food",
                     "description": "Lunch",
+                    "amount": 5.333,
+                },
+                {
+                    "date": "2026-12-12",
+                    "category": "Entertainment",
+                    "description": "Avs",
+                    "amount": 150.555,
+                },
+            ],
+            2026,
+            12,
+            155.89,
+        ),
+        (
+            [
+                {
+                    "date": "2026-11-01",
+                    "category": "Food",
+                    "description": "Lunch",
+                    "amount": 5.0,
+                },
+                {
+                    "date": "2026-12-12",
+                    "category": "Entertainment",
+                    "description": "Avs",
+                    "amount": 150.0,
+                },
+            ],
+            2026,
+            11,
+            5.0,
+        ),
+        (
+            [
+                {
+                    "date": "2026-12-01",
+                    "category": "Food",
+                    "description": "Lunch",
+                    "amount": 5.0,
+                },
+                {
+                    "date": "2025-12-12",
+                    "category": "Entertainment",
+                    "description": "Avs",
+                    "amount": 150.0,
+                },
+            ],
+            2026,
+            12,
+            5,
+        ),
+        (
+            [
+                {
+                    "date": "2026-12-01",
+                    "category": "Food",
+                    "description": "Lunch",
                     "amount": 5.0,
                 },
             ],
             2026,
             2,
+            0.0,
+        ),
+        (
+            [
+                {
+                    "date": "2026-12-01",
+                    "category": "Food",
+                    "description": "Lunch",
+                    "amount": 5.0,
+                },
+            ],
+            2024,
+            12,
+            0.0,
+        ),
+        (
+            [],
+            2024,
+            12,
             0.0,
         ),
     ],
