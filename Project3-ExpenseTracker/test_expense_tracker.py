@@ -1,3 +1,8 @@
+import pytest
+import re
+from pathlib import Path
+from expense_tracker import load_expenses
+
 """
 Functions:
 load_expenses
@@ -25,39 +30,49 @@ largest_expense
     - empty expenses
 
 """
-def test_csv_columns_have_correct_names():
-    pass
 
-def test_load_expenses_complete_data():
-    pass
+HEADER = "date,category,description,amount\n"
 
-def test_load_expenses_empty_data():
-    pass
 
-def test_load_expenses_missing_data():
-    pass
+@pytest.mark.parametrize(
+    "content, expected",
+    [
+        (
+            "2026-12-01,Food,Lunch, $6.5\n",
+            (
+                [
+                    {
+                        "date": "2026-12-01",
+                        "category": "Food",
+                        "description": "Lunch",
+                        "amount": 6.5,
+                    }
+                ],
+                0,
+            ),
+        ),
+        ("2026-12-01,Food,Lunch,\n", ([], 1)),
+        ("2026-12-01,Food,Lunch\n", ([], 1)),
+        ("2026-12-01,,Lunch,5\n", ([], 1)),
+        ("2026-12-01,Lunch,5\n", ([], 1)),
+        ("2026-12-01,Food,Lunch,-5\n", ([], 1)),
+        ("2026-12-01,Food,Lunch,abc\n", ([], 1)),
+        ("2026-12-01,Food,Lunch,$$5\n", ([], 1)),
+        ("2026-13-01,Food,Lunch,5\n", ([], 1)),
+        ("2026-02-30,Food,Lunch,5\n", ([], 1)),
+        ("12/26/2026,Food,Lunch,5\n", ([], 1)),
+        ("not-a-date,Food,Lunch,5\n", ([], 1)),
+    ],
+)
+def test_load_expenses(tmp_path, content, expected):
+    file = tmp_path / "test.csv"
+    file.write_text(HEADER + content, encoding="utf-8")
+    assert load_expenses(file) == expected
 
-def test_load_expenses_incorrect_data():
-    pass
 
-def test_load_expenses_returns_list():
-    pass
-
-def test_load_expenses_skip_entry():
-    pass
-
-def test_missing_file():
-    pass
-
-def test_total_by_category():
-    pass
-
-def test_total_by_category_ignore_case():
-    pass
-
-def test_larget_expense():
-    pass
-
-def test_largest_expense_empt():
-    pass
-
+def test_file_not_found_error(tmp_path: Path):
+    missing = tmp_path / "nope.csv"
+    with pytest.raises(
+        FileNotFoundError, match=re.escape(f"File not found: {missing}")
+    ):
+        load_expenses(missing)
