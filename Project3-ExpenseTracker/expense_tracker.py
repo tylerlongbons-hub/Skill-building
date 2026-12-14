@@ -21,7 +21,6 @@ def load_expenses(path: Path) -> tuple[list[dict], int]:
                     skipped += 1
                     continue
                 if None in row.values():
-                    print("skip none")
                     skipped += 1
                     continue
                 expense = {key: value.strip() for key, value in row.items()}
@@ -31,14 +30,12 @@ def load_expenses(path: Path) -> tuple[list[dict], int]:
                 try:
                     date.fromisoformat(expense["date"])
                 except ValueError:
-                    print("skip date")
                     skipped += 1
                     continue
                 try:
                     clean_amount = parse_amount(expense["amount"])
                     expense["amount"] = clean_amount
                 except ValueError:
-                    print("skip amount parse2")
                     skipped += 1
                     continue
                 expenses.append(expense)

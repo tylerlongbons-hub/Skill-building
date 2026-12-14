@@ -24,6 +24,20 @@ HEADER = "date,category,description,amount\n"
             ),
         ),
         (
+            " 2026-12-01 , Food , Lunch , $6.5 \n",
+            (
+                [
+                    {
+                        "date": "2026-12-01",
+                        "category": "Food",
+                        "description": "Lunch",
+                        "amount": 6.5,
+                    }
+                ],
+                0,
+            ),
+        ),
+        (
             "2026-12-01, Food ,Lunch, $6.5\n",
             (
                 [
@@ -35,6 +49,46 @@ HEADER = "date,category,description,amount\n"
                     }
                 ],
                 0,
+            ),
+        ),
+        (
+            "2026-12-01, Food ,Lunch, $6.5\n2026-12-02, Food ,Dinner, $15\n",
+            (
+                [
+                    {
+                        "date": "2026-12-01",
+                        "category": "Food",
+                        "description": "Lunch",
+                        "amount": 6.5,
+                    },
+                    {
+                        "date": "2026-12-02",
+                        "category": "Food",
+                        "description": "Dinner",
+                        "amount": 15.0,
+                    },
+                ],
+                0,
+            ),
+        ),
+        (
+            "2026-12-01, Food ,Lunch, $6.5\n2026-12-02, Food ,Dinner, $15\n2026-12-01, Food ,Lunch, -6.5\n2026-12-02, Food ,Dinner, $$15\n",
+            (
+                [
+                    {
+                        "date": "2026-12-01",
+                        "category": "Food",
+                        "description": "Lunch",
+                        "amount": 6.5,
+                    },
+                    {
+                        "date": "2026-12-02",
+                        "category": "Food",
+                        "description": "Dinner",
+                        "amount": 15.0,
+                    },
+                ],
+                2,
             ),
         ),
         ("2026-12-01,Food,Lunch,\n", ([], 1)),
@@ -49,7 +103,9 @@ HEADER = "date,category,description,amount\n"
         ("12/26/2026,Food,Lunch,5\n", ([], 1)),
         ("not-a-date,Food,Lunch,5\n", ([], 1)),
         ("2026-12-01,Food,Lunch,5,5\n", ([], 1)),
-        ("2026-12-01,'Food,Lunch',$$5\n", ([], 1)),
+        ('2026-12-01,"Food,Lunch",$$5\n', ([], 1)),
+        ("2026-02-30,Food,,5\n", ([], 1)),
+        ("", ([], 0)),
     ],
 )
 def test_load_expenses(tmp_path, content, expected):
