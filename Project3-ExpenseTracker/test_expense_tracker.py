@@ -119,6 +119,20 @@ HEADER = "date,category,description,amount\n"
                 0,
             ),
         ),
+        (
+            '2026-12-01,"Food,Out",Lunch,$5\n',
+            (
+                [
+                    {
+                        "date": "2026-12-01",
+                        "category": "Food,Out",
+                        "description": "Lunch",
+                        "amount": 5.0,
+                    },
+                ],
+                0,
+            ),
+        ),
         ("", ([], 0)),
     ],
 )
