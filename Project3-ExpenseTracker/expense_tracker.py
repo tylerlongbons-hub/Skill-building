@@ -54,10 +54,7 @@ def total_by_category(expenses: list[dict]) -> dict[str, float]:
 
     for expense in expenses:
         category = expense["category"].casefold()
-        if category in totals:
-            totals[category] += expense["amount"]
-        else:
-            totals[category] = expense["amount"]
+        totals[category] = totals.get(category, 0) + expense["amount"]
 
     totals = {key: round(value, 2) for key, value in totals.items()}
 
