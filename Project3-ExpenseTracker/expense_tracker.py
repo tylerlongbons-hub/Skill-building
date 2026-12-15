@@ -99,8 +99,29 @@ def parse_amount(text: str) -> float:
 def main() -> None:
     """Load expenses.csv next to this file and print a summary"""
 
+    year = 2026
+    month = 12
     file = Path(__file__).parent / "expenses.csv"
-    print(load_expenses(file))
+    loaded_expensees = load_expenses(file)
+    loaded = len(loaded_expensees[0])
+    skipped = loaded_expensees[1]
+    print(f"{'Expense Summary':<15}")
+    print(f"-" * 15)
+    print(f"{'loaded':<9}: {loaded:<9}")
+    print(f"{'skipped':<9}: {skipped:<9}")
+    print("")
+    print(f"{'By Category:':<15}")
+    category_totals = total_by_category(loaded_expensees[0])
+    for key, val in category_totals.items():
+        print(f"    {key:<15}   $ {val:<10.2f}")
+    print("")
+    dec_total = monthly_total(loaded_expensees[0], 2026, 12)
+    print(f"{'Dec 2026 total:':<20}  $ {dec_total:<10.2f}")
+    print("")
+    largest = largest_expense(loaded_expensees[0])
+    print(
+        f"Largest: {largest["description"]} ({largest["category"]}) on {largest["date"]} for ${largest["amount"]:<.2f}"
+    )
 
 
 if __name__ == "__main__":

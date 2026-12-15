@@ -430,6 +430,34 @@ def test_monthly_total(content, year, month, expected):
                 "amount": 150.0,
             },
         ),
+        (
+            [
+                {
+                    "date": "2026-12-01",
+                    "category": "Food",
+                    "description": "Lunch",
+                    "amount": 5.0,
+                },
+                {
+                    "date": "2025-12-12",
+                    "category": "Entertainment",
+                    "description": "Avs",
+                    "amount": 150.0,
+                },
+                {
+                    "date": "2026-12-01",
+                    "category": "Food",
+                    "description": "Lunch",
+                    "amount": 15.0,
+                },
+            ],
+            {
+                "date": "2025-12-12",
+                "category": "Entertainment",
+                "description": "Avs",
+                "amount": 150.0,
+            },
+        ),
         ([], None),
     ],
 )
