@@ -2,9 +2,12 @@ from datetime import date
 
 
 class Expense:
+    """Class that holds Expense information"""
 
-    def __init__(self, date: str, category: str, description: str, amount: float):
-        """Expense constructor"""
+    def __init__(
+        self, date: str, category: str, description: str, amount: float
+    ) -> None:
+
         self.date = date
         self.category = category
         self.description = description
@@ -14,8 +17,8 @@ class Expense:
 
     def is_in_month(self, year: int, month: int) -> bool:
         """Returns True or False based on if the expense is in the given month and year"""
-        d = date.fromisoformat(self.date)
-        return d.month == month and d.year == year
+        expense_date = date.fromisoformat(self.date)
+        return expense_date.month == month and expense_date.year == year
 
     def category_key(self) -> str:
         """Return the category casefolded to normalize the category"""

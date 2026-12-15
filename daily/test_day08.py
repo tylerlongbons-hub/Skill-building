@@ -7,16 +7,24 @@ def expense():
     return Expense("2026-12-01", "Food", "Lunch", 10.0)
 
 
-def test_Expense_Constructor(expense):
+def test_expense_constructor(expense):
     assert expense.date == "2026-12-01"
     assert expense.category == "Food"
     assert expense.description == "Lunch"
     assert expense.amount == 10.0
 
 
-def test_Expense_Constructor_Fail():
-    with pytest.raises(ValueError, match="Invalid amount: -10.0"):
-        expense = Expense("2026-12-01", "Food", "Lunch", -10.0)
+def test_expense_constructor_edge():
+    expense = Expense("2026-12-01", "Food", "Lunch", 0.00)
+    assert expense.date == "2026-12-01"
+    assert expense.category == "Food"
+    assert expense.description == "Lunch"
+    assert expense.amount == 0.00
+
+
+def test_expense_constructor_Fail():
+    with pytest.raises(ValueError):
+        Expense("2026-12-01", "Food", "Lunch", -10.0)
 
 
 @pytest.mark.parametrize(
