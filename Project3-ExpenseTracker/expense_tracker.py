@@ -116,15 +116,17 @@ def main() -> None:
         print(f"    {key:<15}   $ {val:<10.2f}")
     print("")
     dec_total = monthly_total(loaded_expensees[0], year, month)
-    print(f"{'Dec 2026 total:':<20}  $ {dec_total:<10.2f}")
+    print(f"{month}/{year} {'total:':<14}$ {dec_total:<10.2f}")
     print("")
-    try:
-        largest = largest_expense(loaded_expensees[0])
-        print(
-            f"Largest: {largest["description"]} ({largest["category"]}) on {largest["date"]} for ${largest["amount"]:<.2f}"
-        )
-    except TypeError:
+
+    largest = largest_expense(loaded_expensees[0])
+    if largest is None:
         print("No largest expense")
+        return
+
+    print(
+        f"Largest: {largest["description"]} ({largest["category"]}) on {largest["date"]} for ${largest["amount"]:<.2f}"
+    )
 
 
 if __name__ == "__main__":
