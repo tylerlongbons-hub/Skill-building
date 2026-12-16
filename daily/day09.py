@@ -4,6 +4,8 @@ from datetime import date
 
 @dataclass
 class Expense:
+    """Dataclass for expenses"""
+
     date: str
     category: str
     description: str

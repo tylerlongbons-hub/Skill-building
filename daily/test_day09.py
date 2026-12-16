@@ -1,10 +1,6 @@
 import pytest
 from day09 import Expense
 
-# test two expenses with same values are equal
-# test two expenses with diff valus are not equal
-# test negative amount throws ValueError
-
 
 @pytest.fixture
 def expense():
@@ -23,13 +19,24 @@ def test_negative_expense():
         Expense("2026-12-01", "Food", "Lunch", -10.0)
 
 
+def test_expense_with_zero_amount():
+    exp1 = Expense("2026-12-01", "Food", "Lunch", 0.0)
+    assert exp1.amount == 0.0
+
+
 def test_two_expenses_are_equal():
     exp1 = Expense("2026-12-01", "Food", "Lunch", 10.0)
     exp2 = Expense("2026-12-01", "Food", "Lunch", 10.0)
     assert exp1 == exp2
 
 
-def test_two_expenses_are_not_equal():
+def test_two_expenses_are_not_equal_amount_field_only():
+    exp1 = Expense("2026-12-01", "Food", "Lunch", 10.0)
+    exp2 = Expense("2026-12-01", "Food", "Lunch", 5.0)
+    assert exp1 != exp2
+
+
+def test_two_expenses_are_not_equal_all_fields():
     exp1 = Expense("2026-12-01", "Food", "Lunch", 10.0)
     exp2 = Expense("2026-12-02", "Entertainment", "Avs", 150.0)
     assert exp1 != exp2
