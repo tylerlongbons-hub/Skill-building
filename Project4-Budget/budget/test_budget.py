@@ -60,7 +60,7 @@ def test_text_is_not_changed(tmp_path: Path):
 
 @pytest.fixture
 def budget():
-    return Budget({"Food": 200.0, "Gas": 120.0, "Fun": 50.0})
+    return Budget({"Food": 200.0, "Gas": 120.0, "Fun": 50.0, "Other": 0.0})
 
 
 @pytest.fixture
@@ -75,7 +75,7 @@ def budget_with_expenses():
 
 
 def test_budget(budget):
-    assert budget.limits == {"food": 200.0, "gas": 120.0, "fun": 50.0}
+    assert budget.limits == {"food": 200.0, "gas": 120.0, "fun": 50.0, "other": 0.0}
     assert budget.expenses == []
 
 
@@ -118,7 +118,7 @@ def test_over_budget(budget_with_expenses):
 
 def test_multiple_over_budget(budget_with_expenses):
     budget_with_expenses.add(Expense("2026-12-10", "Gas", "", 60.0))
-    budget_with_expenses.over_budget() == ["fun", "gas"]
+    assert budget_with_expenses.over_budget() == ["fun", "gas"]
 
 
 def test_no_over_budget(budget):

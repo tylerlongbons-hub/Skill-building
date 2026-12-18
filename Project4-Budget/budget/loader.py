@@ -1,11 +1,10 @@
 from pathlib import Path
 import csv
-from datetime import date
-from budget.parsing import parse_amount
+from .parsing import parse_amount
 
 
 def load_limits(path: Path) -> dict[str, float]:
-    """Read csv and parse amount of each limit and skip roas with a blank category"""
+    """Read csv and parse amount of each limit and skip rows with a blank category"""
     limits: dict[str, float] = {}
     try:
         with open(path, mode="r", newline="", encoding="utf-8") as file:

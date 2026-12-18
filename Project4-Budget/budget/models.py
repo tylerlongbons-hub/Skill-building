@@ -26,6 +26,7 @@ class Expense:
 
 
 class Budget:
+    """Budget class that sets the budget for various categories and checks how spending is going in comparison to the limits"""
 
     def __init__(self, limits: dict[str, float]) -> None:
         """Set up the limits and an empty list of expenses"""
@@ -42,7 +43,7 @@ class Budget:
 
         if expense.category.casefold() not in self.limits.keys():
             raise ValueError(f"Category {expense.category} has no limit.")
-        expense.category = expense.category.casefold()
+        expense.category = expense.category_key()
         self.expenses.append(expense)
 
     def spent(self, category: str) -> float:
@@ -67,4 +68,4 @@ class Budget:
             if self.remaining(category) < 0:
                 over.append(category)
 
-        return sorted(over, key=lambda category: category)
+        return sorted(over)

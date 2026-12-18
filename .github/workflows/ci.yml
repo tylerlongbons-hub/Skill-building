@@ -23,4 +23,4 @@ jobs:
         run: pytest daily/ Project3-ExpenseTracker/ Project4-Budget/
       
       - name: Run black check
-        run: black --check daily/ Project3-ExpenseTracker/
+        run: black --check daily/ Project3-ExpenseTracker/ Project4-Budget/

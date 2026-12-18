@@ -1,6 +1,6 @@
 from pathlib import Path
-from budget.loader import load_limits
-from budget.models import Expense, Budget
+from .loader import load_limits
+from .models import Expense, Budget
 
 
 def main() -> None:
@@ -16,11 +16,11 @@ def main() -> None:
     budget.add(Expense("2026-12-01", "Fun", "Avs", 150.0))
     budget.add(Expense("2026-12-01", "Fun", "Snowboarding", 100.0))
 
-    print(f'{"Category":<15} {"Spent":<8} {"Limit":<8} {"Left":<8}')
+    print(f'{"Category":<15} {"Spent":>8} {"Limit":>8} {"Left":>8}')
 
     for category, limit in limits.items():
         print(
-            f"{category:<15} {budget.spent(category):<8.2f} {limit:<8.2f} {budget.remaining(category):<8.2f}"
+            f"{category:<15} {budget.spent(category):>8.2f} {limit:>8.2f} {budget.remaining(category):>8.2f}"
         )
 
     over: list[str] = budget.over_budget()
