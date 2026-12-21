@@ -35,18 +35,15 @@ def list_movies(db_path: Path, watched_only: bool = False) -> list[dict]:
     """Returns all movies in sorted order by year and then title. Can also show all movies that have been watched."""
 
     results = []
+    sql = "SELECT id, title, year, watched FROM movies ORDER BY year, title"
+    if watched_only:
+        sql = "SELECT id, title, year, watched FROM movies WHERE watched = True ORDER BY year, title"
+
     with sqlite3.connect(db_path) as conn:
-        if watched_only:
-            rows = conn.execute(
-                "SELECT id, title, year, watched FROM movies WHERE watched = True ORDER BY year, title"
-            ).fetchall()
-        else:
-            rows = conn.execute(
-                "SELECT id, title, year, watched FROM movies ORDER BY year, title"
-            ).fetchall()
+        rows = conn.execute(sql).fetchall()
         for row_id, title, year, watched in rows:
             results.append(
-                {"id": row_id, "title": title, "year": year, "watched": watched}
+                {"id": row_id, "title": title, "year": year, "watched": bool(watched)}
             )
     return results
 

@@ -64,6 +64,20 @@ def test_list_movies(db):
     ]
 
 
+def test_list_movies_order(db):
+    first_id = add_movie(db, "The Avengers: Age of Ultron", 2015, True)
+    sec_id = add_movie(db, "The Avengers", 2012, True)
+    assert list_movies(db) == [
+        {"id": 2, "title": "The Avengers", "year": 2012, "watched": True},
+        {
+            "id": 1,
+            "title": "The Avengers: Age of Ultron",
+            "year": 2015,
+            "watched": True,
+        },
+    ]
+
+
 def test_list_movies_empty(db):
     assert list_movies(db) == []
 
@@ -79,6 +93,8 @@ def test_list_movies_only_true(db):
 def test_update_movie_watched(db):
     first_id = add_movie(db, "The Avengers", 2012, False)
     assert mark_watched(db, 1) == True
+    movies = list_movies(db)
+    assert movies[0]["watched"] is True
 
 
 def test_update_movie_watched_no_movie(db):
