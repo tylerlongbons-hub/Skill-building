@@ -53,7 +53,7 @@ def add_order(db_path: Path, customer_id: int, item: str, amount: float) -> int:
                 (customer_id, item, amount),
             )
         except sqlite3.IntegrityError as exc:
-            raise ValueError(f"Unknown customer: {customer_id!r}") from exc
+            raise ValueError(f"Unknown customer: {customer_id}") from exc
     return cursor.lastrowid
 
 
@@ -68,7 +68,7 @@ def customer_totals(db_path: Path) -> list[dict]:
                 c.name,
                 COUNT(o.id) AS order_count,
                 COALESCE(SUM(o.amount), 0) AS orders_total
-            FROM customers c LEFT JOIN orders o ON c.id == o.customer_id
+            FROM customers c LEFT JOIN orders o ON c.id = o.customer_id
             GROUP BY c.id
             ORDER BY orders_total DESC, c.name ASC
         """).fetchall()
@@ -78,7 +78,7 @@ def customer_totals(db_path: Path) -> list[dict]:
                 {
                     "customer": name,
                     "order_count": order_count,
-                    "total_spent": orders_total,
+                    "total_spent": round(orders_total, 2),
                 }
             )
 

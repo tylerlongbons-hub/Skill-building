@@ -53,6 +53,11 @@ def test_add_order(db):
     assert sec_id == 2
 
 
+def test_add_order_zero_amount(db):
+    add_customer(db, "Tyler")
+    assert add_order(db, 1, "Nothing", 0.0) == 1
+
+
 def test_add_order_no_item(db):
     add_customer(db, "Tyler")
     add_customer(db, "Kassie")
