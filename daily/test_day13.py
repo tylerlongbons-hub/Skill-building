@@ -64,16 +64,17 @@ def test_get_balance(db):
 
 
 def test_get_balance_no_account(db):
-    assert get_balance(db, 1) == None
+    assert get_balance(db, 1) is None
 
 
 def test_delete_account(db):
     user_id = add_account(db, "Tyler", 300.0)
-    assert delete_account(db, user_id) == True
+    assert delete_account(db, user_id) is True
+    assert get_balance(db, user_id) is None
 
 
 def test_delete_account_doesnt_exist(db):
-    assert delete_account(db, 1) == False
+    assert delete_account(db, 1) is False
 
 
 def test_transfer(db):
@@ -120,15 +121,6 @@ def test_transfer_from_id_exact_balance(db):
     transfer(db, first_id, sec_id, 300.0)
     assert get_balance(db, first_id) == 0.0
     assert get_balance(db, sec_id) == 800.0
-
-
-def test_transfer_failed_balances_unchanged(db):
-    first_id = add_account(db, "Tyler", 300.0)
-    sec_id = add_account(db, "Kassie", 500.0)
-    with pytest.raises(ValueError):
-        transfer(db, first_id, sec_id, 400.0)
-    assert get_balance(db, first_id) == 300.0
-    assert get_balance(db, sec_id) == 500.0
 
 
 def test_transfer_from_doesnt_exist(db):

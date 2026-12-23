@@ -18,7 +18,7 @@ def init_db(db_path: Path) -> None:
 
 def add_account(db_path: Path, owner: str, balance: float) -> int:
     """Inserts the account and returns the new id.
-    Raise ValueError if ownwer is blank or if balance is 0"""
+    Raise ValueError if owner is blank or if balance is less than 0"""
 
     if owner.strip() == "":
         raise ValueError(f"Invalid owner: {owner!r}")
@@ -78,7 +78,7 @@ def transfer(db_path: Path, from_id: int, to_id: int, amount: float) -> None:
         if row is None:
             raise ValueError(f"Unknown account: {from_id}")
         if row[0] < amount:
-            raise ValueError(f"Not enough in account to transfer!")
+            raise ValueError("Not enough in account to transfer!")
 
         # Subtract the amount from the from_id balance
         conn.execute(
