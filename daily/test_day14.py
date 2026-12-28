@@ -49,7 +49,7 @@ def test_list_multiple_tasks(engine):
     ]
 
 
-def test_list_tasks_include_done_is_true(engine):
+def test_list_tasks_include_done_is_false(engine):
     add_task(engine, "Daily Coding")
     add_task(engine, "Daily Spanish")
     complete_task(engine, 2)
