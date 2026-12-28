@@ -26,7 +26,7 @@ def create_db(db_path: Path) -> Engine:
 
 
 def add_task(engine: Engine, title: str) -> int:
-    """Insert a new Task, commit the task and return 1. Should throw ValueError if title is empty"""
+    """Insert a new Task, commit the task and return its id. Should throw ValueError if title is empty"""
 
     if title.strip() == "":
         raise ValueError(f"Invalid title: {title!r}")
@@ -49,7 +49,9 @@ def list_tasks(engine: Engine, include_done: bool = True) -> list[dict]:
         if include_done is False:
             stmt = stmt.where(Task.done.is_(False))
         tasks = session.scalars(stmt).all()
-    return [{"id": task.id, "title": task.title, "done": task.done} for task in tasks]
+        return [
+            {"id": task.id, "title": task.title, "done": task.done} for task in tasks
+        ]
 
 
 def complete_task(engine: Engine, task_id: int) -> bool:

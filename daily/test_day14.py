@@ -49,25 +49,38 @@ def test_list_multiple_tasks(engine):
     ]
 
 
+def test_list_tasks_include_done_is_true(engine):
+    add_task(engine, "Daily Coding")
+    add_task(engine, "Daily Spanish")
+    complete_task(engine, 2)
+    assert list_tasks(engine, False) == [
+        {"id": 1, "title": "Daily Coding", "done": False}
+    ]
+
+
+def test_list_tasks_empty(engine):
+    assert list_tasks(engine) == []
+
+
 def test_list_complete_task(engine):
     add_task(engine, "Daily Coding")
-    assert complete_task(engine, 1) == True
+    assert complete_task(engine, 1) is True
     assert list_tasks(engine) == [{"id": 1, "title": "Daily Coding", "done": True}]
 
 
 def test_list_complete_task_doesnt_exist(engine):
     add_task(engine, "Daily Coding")
-    assert complete_task(engine, 2) == False
+    assert complete_task(engine, 2) is False
     assert list_tasks(engine) == [{"id": 1, "title": "Daily Coding", "done": False}]
 
 
 def test_list_delete_task(engine):
     add_task(engine, "Daily Coding")
-    assert delete_task(engine, 1) == True
+    assert delete_task(engine, 1) is True
     assert list_tasks(engine) == []
 
 
 def test_list_delete_task_doesnt_exist(engine):
     add_task(engine, "Daily Coding")
-    assert delete_task(engine, 2) == False
+    assert delete_task(engine, 2) is False
     assert list_tasks(engine) == [{"id": 1, "title": "Daily Coding", "done": False}]
