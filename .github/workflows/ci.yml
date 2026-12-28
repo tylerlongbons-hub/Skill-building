@@ -17,7 +17,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pytest black
+          pip install pytest black sqlalchemy
 
       - name: Run pytests
         run: pytest daily/ Project3-ExpenseTracker/ Project4-Budget/
