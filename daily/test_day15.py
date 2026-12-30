@@ -1,6 +1,8 @@
 import pytest
-from sqlalchemy import inspect
+from sqlalchemy import inspect, select
+from sqlalchemy.orm import Session
 from day15_relationships import (
+    Card,
     create_db,
     add_deck,
     add_card,
@@ -94,14 +96,32 @@ def test_get_deck_cards_empty_deck(engine):
 
 
 def test_get_deck_cards_no_deck_id(engine):
-    assert get_deck_cards(engine, 1) == None
+    assert get_deck_cards(engine, 1) is None
 
 
 def test_delete_deck(engine):
     deck_id = add_deck(engine, "Spanish")
+    add_card(engine, deck_id, "Hello", "Hola")
+    add_card(engine, deck_id, "Food", "Comida")
     assert delete_deck(engine, deck_id) is True
-    assert get_deck_cards(engine, deck_id) == []
+    assert get_deck_cards(engine, deck_id) is None
+    with Session(engine) as session:
+        remaining_cards = session.scalars(select(Card)).all()
+    assert remaining_cards == []
 
 
 def test_delete_deck_doesnt_exist(engine):
     assert delete_deck(engine, 1) is False
+
+
+def test_multi_deck(engine):
+    spanish_deck = add_deck(engine, "Spanish")
+    english_deck = add_deck(engine, "English")
+    add_card(engine, spanish_deck, "Hello", "Hola")
+    add_card(engine, spanish_deck, "Food", "Comida")
+    add_card(engine, english_deck, "Hola", "Hello")
+    add_card(engine, english_deck, "Comida", "Food")
+    assert get_deck_cards(engine, english_deck) == [
+        {"id": 3, "front": "Hola", "back": "Hello"},
+        {"id": 4, "front": "Comida", "back": "Food"},
+    ]

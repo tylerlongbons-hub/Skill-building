@@ -1,5 +1,5 @@
 from pathlib import Path
-from sqlalchemy import Engine, ForeignKey, create_engine, select
+from sqlalchemy import Engine, ForeignKey, create_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, relationship
 
 
@@ -88,5 +88,5 @@ def delete_deck(engine: Engine, deck_id: int) -> bool:
         if deck is None:
             return False
         session.delete(deck)
-        session.commit
+        session.commit()
         return True
