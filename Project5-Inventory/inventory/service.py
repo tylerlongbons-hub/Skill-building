@@ -21,7 +21,6 @@ def add_item(
     """Insert item, commit and return item id. Raise ValueError if the category doesnt exist, quantity < 0, price < 0 or name is ''"""
     if name.strip() == "":
         raise ValueError(f"Category name cannot be blank: {name!r}")
-    pass
 
     if quantity < 0:
         raise ValueError(
@@ -81,13 +80,13 @@ def catergory_summary(engine: Engine) -> list[dict]:
     categories = []
     with Session(engine) as session:
         stmt = select(Category).order_by(Category.name)
-    categories = session.scalars(stmt).all()
-    return [
-        {
-            "id": cat.id,
-            "name": cat.name,
-            "item_count": len(cat.items),
-            "total_value": round(sum(i.quantity * i.price for i in cat.items), 2),
-        }
-        for cat in categories
-    ]
+        categories = session.scalars(stmt).all()
+        return [
+            {
+                "id": cat.id,
+                "name": cat.name,
+                "item_count": len(cat.items),
+                "total_value": round(sum(i.quantity * i.price for i in cat.items), 2),
+            }
+            for cat in categories
+        ]

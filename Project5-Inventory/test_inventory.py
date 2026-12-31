@@ -29,6 +29,18 @@ def test_create_db_creates_table(tmp_path):
         eng.dispose()
 
 
+def test_create_db_safe_twice(tmp_path):
+    path = tmp_path / "test.db"
+    eng1 = create_db(path)
+    eng2 = create_db(path)
+    try:
+        assert "categories" in inspect(eng2).get_table_names()
+        assert "items" in inspect(eng2).get_table_names()
+    finally:
+        eng1.dispose()
+        eng2.dispose()
+
+
 def test_add_category(engine):
     category_id = add_category(engine, "Camping Gear")
     assert category_id == 1
@@ -52,18 +64,21 @@ def test_add_item_no_name(engine):
 
 
 def test_add_item_no_category(engine):
+    category_id = add_category(engine, "Camping Gear")
     with pytest.raises(ValueError):
-        add_item(engine, 1, "", 10, 35.0)
+        add_item(engine, category_id, "", 10, 35.0)
 
 
 def test_add_item_negative_quantity(engine):
+    category_id = add_category(engine, "Camping Gear")
     with pytest.raises(ValueError):
-        add_item(engine, 1, "Tent", -10, 35.0)
+        add_item(engine, category_id, "Tent", -10, 35.0)
 
 
 def test_add_item_negative_price(engine):
+    category_id = add_category(engine, "Camping Gear")
     with pytest.raises(ValueError):
-        add_item(engine, 1, "Tent", 10, -35.0)
+        add_item(engine, category_id, "Tent", 10, -35.0)
 
 
 def test_add_item_zero_quantity(engine):
@@ -90,6 +105,9 @@ def test_update_quantity(engine):
     category_id = add_category(engine, "Camping Gear")
     item_id = add_item(engine, category_id, "Tent", 10, 35.0)
     assert update_quantity(engine, item_id, 5) is True
+    assert catergory_summary(engine) == [
+        {"id": 1, "name": "Camping Gear", "item_count": 1, "total_value": 175.0}
+    ]
 
 
 def test_update_quantity_negative(engine):
@@ -148,4 +166,7 @@ def test_category_report(engine):
     add_item(engine, 1, "Tent", 10, 35.0)
     add_item(engine, 1, "Chair", 15, 15.0)
     add_item(engine, 2, "Paint", 10, 3.0)
-    assert format_report == "Art: 1 items ($30.00)\n Camping Gear: 2 items ($575.00)"
+    assert (
+        format_report(engine)
+        == "Art: 1 items ($30.00)\nCamping Gear: 2 items ($575.00)"
+    )
