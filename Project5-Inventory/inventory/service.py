@@ -71,7 +71,7 @@ def delete_category(engine: Engine, category_id: int) -> bool:
         return True
 
 
-def catergory_summary(engine: Engine) -> list[dict]:
+def category_summary(engine: Engine) -> list[dict]:
     """
     Return list of sorted dicts based on category.name ascending
     it should look like this

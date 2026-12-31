@@ -1,9 +1,9 @@
 from sqlalchemy import Engine
-from .service import catergory_summary
+from .service import category_summary
 
 
 def format_report(engine: Engine) -> str:
-    categories = catergory_summary(engine)
+    categories = category_summary(engine)
     report = []
     if categories == []:
         return "No categories found."

@@ -8,7 +8,7 @@ from inventory.service import (
     add_item,
     update_quantity,
     delete_category,
-    catergory_summary,
+    category_summary,
 )
 from inventory.report import format_report
 
@@ -64,9 +64,9 @@ def test_add_item_no_name(engine):
 
 
 def test_add_item_no_category(engine):
-    category_id = add_category(engine, "Camping Gear")
+    add_category(engine, "Camping Gear")
     with pytest.raises(ValueError):
-        add_item(engine, category_id, "", 10, 35.0)
+        add_item(engine, 99, "Tent", 10, 35.0)
 
 
 def test_add_item_negative_quantity(engine):
@@ -105,7 +105,7 @@ def test_update_quantity(engine):
     category_id = add_category(engine, "Camping Gear")
     item_id = add_item(engine, category_id, "Tent", 10, 35.0)
     assert update_quantity(engine, item_id, 5) is True
-    assert catergory_summary(engine) == [
+    assert category_summary(engine) == [
         {"id": 1, "name": "Camping Gear", "item_count": 1, "total_value": 175.0}
     ]
 
@@ -128,7 +128,7 @@ def test_update_quantity_item_doesnt_exist(engine):
     assert update_quantity(engine, 1, 5) is False
 
 
-def test_delete_category(engine):
+def test_delete_only_category(engine):
     cat_id = add_category(engine, "Camping Gear")
     add_item(engine, 1, "Tent", 10, 35.0)
     add_item(engine, 1, "Chair", 15, 15.0)
@@ -136,6 +136,19 @@ def test_delete_category(engine):
     with Session(engine) as session:
         remaining_items = session.scalars(select(Item)).all()
     assert remaining_items == []
+
+
+def test_delete_single_category(engine):
+    cat_id = add_category(engine, "Camping Gear")
+    cat_id2 = add_category(engine, "Soccer")
+    add_item(engine, cat_id, "Tent", 10, 35.0)
+    add_item(engine, cat_id, "Chair", 15, 15.0)
+    add_item(engine, cat_id2, "Cleats", 2, 50.0)
+    assert delete_category(engine, cat_id) is True
+    with Session(engine) as session:
+        remaining = session.scalars(select(Item)).all()
+        remaining_items = [item.name for item in remaining]
+    assert remaining_items == ["Cleats"]
 
 
 def test_delete_category_doesnt_exist(engine):
@@ -149,10 +162,22 @@ def test_category_summary(engine):
     add_item(engine, 1, "Tent", 10, 35.0)
     add_item(engine, 1, "Chair", 15, 15.0)
     add_item(engine, 2, "Paint", 10, 3.0)
-    assert catergory_summary(engine) == [
+    assert category_summary(engine) == [
         {"id": 2, "name": "Art", "item_count": 1, "total_value": 30.0},
         {"id": 1, "name": "Camping Gear", "item_count": 2, "total_value": 575.0},
         {"id": 3, "name": "Soccer", "item_count": 0, "total_value": 0.0},
+    ]
+
+
+def test_category_summary_empty(engine):
+    assert category_summary(engine) == []
+
+
+def test_category_summary_rounding(engine):
+    add_category(engine, "Camping Gear")
+    add_item(engine, 1, "Tent", 3, 0.111)
+    assert category_summary(engine) == [
+        {"id": 1, "name": "Camping Gear", "item_count": 1, "total_value": 0.33}
     ]
 
 
